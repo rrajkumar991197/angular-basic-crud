@@ -1,0 +1,212 @@
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-12 col-lg-6">
+
+            <!-- start form-->
+            <form [formGroup]="formData">
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Name :</label>
+                    <input type="text" class="form-control" placeholder="Enter name" formControlName="fullname"
+                        [ngClass]="{ 'is-invalid': sunmitFlag && formData.controls['fullname'].errors }">
+
+                    <div *ngIf="sunmitFlag && formData.controls['fullname'].errors">
+
+                        <div *ngIf="formData.controls['fullname'].errors">
+                            <p>Full Name is Required</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="exampleInputEmail1">Mobile No</label>
+                    <input type="text" class="form-control" placeholder="Enter Mobile No" formControlName="mobileNumber"
+                        [ngClass]="{ 'is-invalid': sunmitFlag && formData.controls['mobileNumber'].errors }">
+
+
+                    <div *ngIf="sunmitFlag && formData.controls['mobileNumber'].errors">
+
+                        <div *ngIf="formData.controls['mobileNumber'].errors?.['required']">
+                            <p>Mobile Number is Required</p>
+                        </div>
+
+                        <div *ngIf="formData.controls['mobileNumber'].errors?.['pattern']">
+                            <p>Mobile Number should be number</p>
+                        </div>
+
+                        <div *ngIf="formData.controls['mobileNumber'].errors?.['maxlength']">
+                            <p>Mobile Number should be maximum 10</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="exampleInputEmail1">Email Id</label>
+                    <input type="text" class="form-control" placeholder="Enter Email Id" formControlName="emailId"
+                        [ngClass]="{ 'is-invalid': sunmitFlag && formData.controls['emailId'].errors }">
+
+                    <div *ngIf="sunmitFlag && formData.controls['emailId'].errors">
+
+                        <div *ngIf="formData.controls['emailId'].errors?.['required']">
+                            <p>emailId is Required</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="exampleInputEmail1">Address</label>
+
+                    <textarea type="text" class="form-control" placeholder="Enter Address" formControlName="address"
+                        [ngClass]="{ 'is-invalid': sunmitFlag && formData.controls['address'].errors }"></textarea>
+
+                        <div *ngIf="sunmitFlag && formData.controls['address'].errors">
+
+                            <div *ngIf="formData.controls['address'].errors?.['required']">
+                                <p>address is Required</p>
+                            </div>
+                        </div>
+
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="exampleInputEmail1">Date</label>
+
+
+                    <input type="date" class="form-control" placeholder="Enter Email Id" formControlName="date"
+                        [ngClass]="{ 'is-invalid': sunmitFlag && formData.controls['date'].errors }">
+
+                        <div *ngIf="sunmitFlag && formData.controls['date'].errors">
+
+                            <div *ngIf="formData.controls['date'].errors?.['required']">
+                                <p>Date is Required</p>
+                            </div>
+                        </div>
+                </div>
+
+                <div class="d-flex justify-content-center mt-2">
+
+                    <div>
+                        <button type="submit" class="btn btn-primary mr-2" (click)="submitform()">Submit</button>
+                    </div>
+
+                    <div class="ml-2" style="margin-left:10px;">
+                        <button type="submit" class="btn btn-danger ml-2" (click)="resetform()"> Reset</button>
+                    </div>
+
+                   
+
+
+                </div>
+
+
+            </form>
+            <!--close form-->
+
+        </div>
+
+        <div class="col-12 col-lg-6">
+
+            <!---->
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <td>Id</td>
+                        <td>Name</td>
+                        <td>Mobile No</td>
+                        <td>Email Address</td>
+                        <td>Address</td>
+                        <td>Date</td>
+                        <td colspan="3">Action</td>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let data of array; let i = index">
+                        <td>{{i+1}}</td>
+                        <td>{{data.fullname}}</td>
+
+
+                        <td>{{data.mobileNumber }}</td>
+                        <td>{{data.emailId}}</td>
+                        <td>{{data.address}}</td>
+                        <td>{{data.date | date:"MM/dd/yy"}}</td>
+                        <td><button type="submit" class="btn btn-primary" (click)="updateRow(data,i)">Edit</button></td>
+                        <td><button type="submit" class="btn btn-danger" (click)="deleteRow(i)">Delete</button></td>
+                       
+                        <td>
+                            <button type="submit" class="btn btn-danger" data-toggle="modal" data-target="#myModal" (click)="getbyId(data)">
+                                view</button> 
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+            <!---->
+
+        </div>
+    </div>
+</div>
+
+<!--star popup-->
+<div class="container">
+    <!--first popup for view-->
+
+    <div class="modal" id="myModal">
+        <div class="modal-dialog">
+          <div class="modal-content">
+          
+            <!-- Modal Header -->
+            <div class="modal-header">
+              <h4 class="modal-title">Data</h4>
+              <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            
+            <!-- Modal body -->
+            <div class="modal-body">
+
+
+{{seperateData|json}}
+
+              <!--content-->
+              <!-- <table class="table">
+
+                <thead>
+                    <tr>
+                        <td>Id</td>
+                        <td>Name</td>
+                        <td>Mobile No</td>
+                        <td>Email Address</td>
+                        <td>Address</td>
+                        <td>Date</td>
+                       
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let getiddata of array; let i = index">
+                        <td>{{i+1}}</td>
+                        <td>{{getiddata.fullname}}</td>
+                        <td>{{getiddata.mobileNumber}}</td>
+                        <td>{{getiddata.emailId}}</td>
+                        <td>{{getiddata.address}}</td>
+                        <td>{{getiddata.date}}</td>
+                    </tr>
+                </tbody>
+                </table> -->
+              <!--close content-->
+            </div>
+            
+            <!-- Modal footer -->
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+        <!--close first popup for view-->
+</div>
+<!--close popup-->
