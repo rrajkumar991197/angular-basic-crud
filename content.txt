@@ -1,0 +1,6 @@
+
+fullname
+mobileNumber
+emailId
+address
+date
