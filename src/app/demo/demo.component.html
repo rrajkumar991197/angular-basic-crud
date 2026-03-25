@@ -5,7 +5,7 @@
             <!-- start form-->
             <form [formGroup]="formData">
                 <div class="form-group">
-                    <label for="exampleInputEmail1">Name :</label>
+                    <label for="exampleInputEmail1">Name ::</label>
                     <input type="text" class="form-control" placeholder="Enter name" formControlName="fullname"
                         [ngClass]="{ 'is-invalid': sunmitFlag && formData.controls['fullname'].errors }">
 
